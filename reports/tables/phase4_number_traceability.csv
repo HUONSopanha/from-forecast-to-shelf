@@ -1,0 +1,87 @@
+slide_or_section,metric_label,displayed_value,exact_raw_value,source_file,row_filter,column_or_key
+report,LightGBM item RMSSE,0.614,0.6142006010308169,reports/tables/phase2_model_comparison.csv,item_pooled/test,rmsse
+report,LightGBM store RMSSE,0.248,0.24753995878642035,reports/tables/phase2_model_comparison.csv,store/test,rmsse
+report,LightGBM fill rate,98.85%,0.9884971825082662,reports/tables/phase3_policy_summary.csv,lightgbm_tweedie_n250,fill_rate
+report,LightGBM stockout,2.57%,0.025714285714285714,reports/tables/phase3_policy_summary.csv,lightgbm_tweedie_n250,stockout_rate
+report,LightGBM total cost,"$9,909.80",9909.8,reports/tables/phase3_policy_summary.csv,lightgbm_tweedie_n250,total_cost
+report,Classical total cost,"$7,508.10",7508.1,reports/tables/phase3_policy_summary.csv,classical_best_per_item,total_cost
+report,Naive total cost,"$11,876.50",11876.5,reports/tables/phase3_policy_summary.csv,naive_trailing_mean,total_cost
+report,Test demand units,"21,473",21473,reports/tables/phase3_policy_summary.csv,all policies,total_demand
+report,Lead time,3,3,reports/tables/phase3_assumptions.json,root,lead_time_L
+report,Review period,1,1,reports/tables/phase3_assumptions.json,root,review_period_R
+report,Scoped rows,"97,050",97050,data/processed/split_summary.json,root,row_count
+report,Scoped items,50,50,data/processed/split_summary.json,root,item_count
+report,Scoped days,"1,941",1941,data/processed/split_summary.json,root,derived:train.days+val.days+test.days
+report,Train days,"1,885",1885,data/processed/split_summary.json,splits.train,days
+report,Train rows,"94,250",94250,data/processed/split_summary.json,splits.train,rows
+report,Validation days,28,28,data/processed/split_summary.json,splits.val,days
+report,Validation rows,"1,400",1400,data/processed/split_summary.json,splits.val,rows
+report,Test days,28,28,data/processed/split_summary.json,splits.test,days
+report,Test rows,"1,400",1400,data/processed/split_summary.json,splits.test,rows
+report,Aggregate train units,"1,622,034",1622034.0,reports/tables/eda_summary_metrics.json,root,aggregate_train_sales
+report,Aggregate train daily mean,860.50,860.4954907161804,reports/tables/eda_summary_metrics.json,root,aggregate_train_mean_daily
+report,Seasonal strength,0.766,0.7659428004035745,reports/tables/stl_summary.csv,series=aggregate,seasonal_strength
+report,ADF stationary items,46/50,46,reports/tables/eda_summary_metrics.json,root,adf_raw_stationary_items
+report,ADF significance threshold,α=0.05,0.05,docs/methodology_notes.md,Section 2,Raw item ADF stationary count ($\alpha=0.05$)
+report,SNAP lift,+9.43%,9.43244802488512,reports/tables/event_snap_price_effects.csv,effect=snap_CA,lift_pct
+report,Event lift,−2.53%,-2.533413188964184,reports/tables/event_snap_price_effects.csv,effect=event,lift_pct
+report,LightGBM test RMSE,7.028,7.028474912032972,reports/tables/phase2_model_comparison.csv,item_pooled/test,rmse
+report,LightGBM test MAE,5.073,5.072684938913322,reports/tables/phase2_model_comparison.csv,item_pooled/test,mae
+report,Classical item RMSSE,0.674,0.6734997269611447,reports/tables/phase2_model_comparison.csv,item_pooled/test,rmsse
+report,Classical test RMSE,8.322,8.322248501752133,reports/tables/phase2_model_comparison.csv,item_pooled/test,rmse
+report,Classical test MAE,5.789,5.78877137457835,reports/tables/phase2_model_comparison.csv,item_pooled/test,mae
+report,LightGBM P90 coverage,0.995,0.995,reports/tables/phase2_model_comparison.csv,item_pooled/test,coverage_p90
+report,Classical P90 coverage,0.9879,0.9878571428571429,reports/tables/phase2_model_comparison.csv,item_pooled/test,coverage_p90
+report,LightGBM lost units,247,247,reports/tables/phase3_policy_summary.csv,lightgbm_tweedie_n250,total_lost_sales
+report,Classical fill rate,97.31%,0.9730824756671168,reports/tables/phase3_policy_summary.csv,classical_best_per_item,fill_rate
+report,Classical stockout,4.93%,0.04928571428571429,reports/tables/phase3_policy_summary.csv,classical_best_per_item,stockout_rate
+report,Classical lost units,578,578,reports/tables/phase3_policy_summary.csv,classical_best_per_item,total_lost_sales
+report,Naive fill rate,75.22%,0.7522004377590462,reports/tables/phase3_policy_summary.csv,naive_trailing_mean,fill_rate
+report,Naive stockout,30.43%,0.30428571428571427,reports/tables/phase3_policy_summary.csv,naive_trailing_mean,stockout_rate
+report,Naive lost units,"5,321",5321,reports/tables/phase3_policy_summary.csv,naive_trailing_mean,total_lost_sales
+report,LightGBM holding cost,"$4,389.30",4389.3,reports/tables/phase3_policy_summary.csv,lightgbm_tweedie_n250,holding_cost
+report,Naive stockout penalty,"$7,981.50",7981.5,reports/tables/phase3_policy_summary.csv,naive_trailing_mean,stockout_cost
+report,Lead-time holding cost,0.05,0.05,reports/tables/phase3_assumptions.json,root,holding_cost_h_per_unit_day
+report,Stockout penalty,1.50,1.5,reports/tables/phase3_assumptions.json,root,stockout_penalty_b_per_unit_lost
+report,Fixed order cost,5.00,5.0,reports/tables/phase3_assumptions.json,root,fixed_order_cost_K_per_order
+report,LightGBM mean P90,58.89,58.89,docs/methodology_notes.md,Section 1,p90`
+report,Classical mean P90,38.98,38.98,docs/methodology_notes.md,Section 1,p90`
+report,Approximate P90 coverage,0.99,0.99,docs/methodology_notes.md,Section 1,Conservative $P_{90}$ coverage (~`0.99` vs nominal `0.90`)
+slide,Scoped rows,"97,050",97050,data/processed/split_summary.json,root,row_count
+slide,Scoped items,50,50,data/processed/split_summary.json,root,item_count
+slide,Train/validation/test days,"1,885d / val 28d / test 28d",1885|28|28,data/processed/split_summary.json,splits.train|val|test,days
+slide,Aggregate train units,"1,622,034",1622034.0,reports/tables/eda_summary_metrics.json,root,aggregate_train_sales
+slide,Aggregate daily mean,860.50,860.4954907161804,reports/tables/eda_summary_metrics.json,root,aggregate_train_mean_daily
+slide,Seasonal strength,0.766,0.7659428004035745,reports/tables/stl_summary.csv,series=aggregate,seasonal_strength
+slide,ADF stationary items,46/50,46,reports/tables/eda_summary_metrics.json,root,adf_raw_stationary_items
+slide,ADF significance threshold,α=0.05,0.05,docs/methodology_notes.md,Section 2,Raw item ADF stationary count ($\alpha=0.05$)
+slide,SNAP lift,+9.43%,9.43244802488512,reports/tables/event_snap_price_effects.csv,effect=snap_CA,lift_pct
+slide,Event lift,−2.53%,-2.533413188964184,reports/tables/event_snap_price_effects.csv,effect=event,lift_pct
+slide,LightGBM item RMSSE,0.614,0.6142006010308169,reports/tables/phase2_model_comparison.csv,item_pooled/test,rmsse
+slide,LightGBM store RMSSE,0.248,0.24753995878642035,reports/tables/phase2_model_comparison.csv,store/test,rmsse
+slide,Classical item RMSSE,0.674,0.6734997269611447,reports/tables/phase2_model_comparison.csv,item_pooled/test,rmsse
+slide,Classical store RMSSE,0.385,0.38537530128412534,reports/tables/phase2_model_comparison.csv,store/test,rmsse
+slide,LightGBM P90 coverage,0.995,0.995,reports/tables/phase2_model_comparison.csv,item_pooled/test,coverage_p90
+slide,Classical P90 coverage,0.9879,0.9878571428571429,reports/tables/phase2_model_comparison.csv,item_pooled/test,coverage_p90
+slide,Portfolio demand,"21,473",21473,reports/tables/phase3_policy_summary.csv,all policies,total_demand
+slide,LightGBM fill rate,98.85%,0.9884971825082662,reports/tables/phase3_policy_summary.csv,lightgbm_tweedie_n250,fill_rate
+slide,LightGBM stockout,2.57%,0.025714285714285714,reports/tables/phase3_policy_summary.csv,lightgbm_tweedie_n250,stockout_rate
+slide,LightGBM total cost,"$9,909.80",9909.8,reports/tables/phase3_policy_summary.csv,lightgbm_tweedie_n250,total_cost
+slide,Classical fill rate,97.31%,0.9730824756671168,reports/tables/phase3_policy_summary.csv,classical_best_per_item,fill_rate
+slide,Classical stockout,4.93%,0.04928571428571429,reports/tables/phase3_policy_summary.csv,classical_best_per_item,stockout_rate
+slide,Classical total cost,"$7,508.10",7508.1,reports/tables/phase3_policy_summary.csv,classical_best_per_item,total_cost
+slide,Naive fill rate,75.22%,0.7522004377590462,reports/tables/phase3_policy_summary.csv,naive_trailing_mean,fill_rate
+slide,Naive stockout,30.43%,0.30428571428571427,reports/tables/phase3_policy_summary.csv,naive_trailing_mean,stockout_rate
+slide,Naive total cost,"$11,876.50",11876.5,reports/tables/phase3_policy_summary.csv,naive_trailing_mean,total_cost
+slide,Lead time,3,3,reports/tables/phase3_assumptions.json,root,lead_time_L
+slide,Review period,1,1,reports/tables/phase3_assumptions.json,root,review_period_R
+slide,Holding cost,0.05,0.05,reports/tables/phase3_assumptions.json,root,holding_cost_h_per_unit_day
+slide,Stockout penalty,1.50,1.5,reports/tables/phase3_assumptions.json,root,stockout_penalty_b_per_unit_lost
+slide,Fixed order cost,5.00,5.0,reports/tables/phase3_assumptions.json,root,fixed_order_cost_K_per_order
+report,Classical store RMSSE,0.385,0.38537530128412534,reports/tables/phase2_model_comparison.csv,store/test,rmsse
+report,Nominal coverage,0.90,0.90,docs/methodology_notes.md,Section 1,Conservative $P_{90}$ coverage (~`0.99` vs nominal `0.90`)
+slide,Nominal coverage,0.90,0.90,docs/methodology_notes.md,Section 1,Conservative $P_{90}$ coverage (~`0.99` vs nominal `0.90`)
+slide,LightGBM holding cost,"$4,389.30",4389.3,reports/tables/phase3_policy_summary.csv,lightgbm_tweedie_n250,holding_cost
+slide,Title date,2026-12-29,2026-12-29,docs/methodology_notes.md,Section 2,Date (`2026-12-29`)
+slide,Classical families,5,5,docs/methodology_notes.md,Section 2,5 classical families
+slide,Approximate P90 coverage,0.99,0.99,docs/methodology_notes.md,Section 1,Conservative $P_{90}$ coverage (~`0.99` vs nominal `0.90`)

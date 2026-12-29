@@ -1,0 +1,33 @@
+{
+  "splits": {
+    "train": {
+      "start_day": "d_1",
+      "end_day": "d_1885",
+      "start_date": "2011-01-29",
+      "end_date": "2016-03-27",
+      "days": 1885,
+      "rows": 94250
+    },
+    "val": {
+      "start_day": "d_1886",
+      "end_day": "d_1913",
+      "start_date": "2016-03-28",
+      "end_date": "2016-04-24",
+      "days": 28,
+      "rows": 1400
+    },
+    "test": {
+      "start_day": "d_1914",
+      "end_day": "d_1941",
+      "start_date": "2016-04-25",
+      "end_date": "2016-05-22",
+      "days": 28,
+      "rows": 1400
+    }
+  },
+  "row_count": 97050,
+  "item_count": 50,
+  "validation_match": true,
+  "validation_rows_checked": 1437,
+  "source_root": "D:\\I5\\TSA\\M5\\m5-forecasting-accuracy"
+}

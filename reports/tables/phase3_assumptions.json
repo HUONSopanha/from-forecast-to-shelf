@@ -1,0 +1,97 @@
+{
+  "disclaimer": "EXPLICIT DISCLOSURE: M5 contains NO real inventory on-hand levels, NO supplier lead times, NO open purchase orders, and NO holding/stockout/ordering cost accounting data. All operational and cost parameters are explicit, synthetic fixed defaults for transparent simulation and are NOT real Walmart operational data.",
+  "synthetic_assumptions": true,
+  "lead_time_L": 3,
+  "review_period_R": 1,
+  "starting_on_hand_rule": "ceil(L * trailing 28-day mean val sales over d_1886..d_1913); strictly pre-test with zero access to test sales",
+  "starting_on_order": 0.0,
+  "unmet_demand_handling": "lost_sales",
+  "holding_cost_h_per_unit_day": 0.05,
+  "stockout_penalty_b_per_unit_lost": 1.5,
+  "fixed_order_cost_K_per_order": 5.0,
+  "horizon_days": 28,
+  "test_days": {
+    "start": "d_1914",
+    "end": "d_1941"
+  },
+  "val_days": {
+    "start": "d_1886",
+    "end": "d_1913"
+  },
+  "formulas": {
+    "horizon_safe_wrap": "utilde = u if u <= 27 else 21 + (u % 7)",
+    "safety_stock": "SS_i,L(t) = sqrt(sum_{u=t}^{t+L-1} max(0, p90_i(utilde) - p50_i(utilde))^2); p90 - p50 already embeds z_0.90 (~1.2816), so no extra z factor or second sigma buffer",
+    "z_equivalence": "under sigma_hat_u = (p90_i(utilde) - p50_i(utilde)) / z_0.90, SS_i,L(t) == z_0.90 * sqrt(sum_{u=t}^{t+L-1} sigma_hat_u^2)",
+    "rop": "ROP_i(t) = sum_{u=t}^{t+L-1} p50_i(utilde) + SS_i,L(t)",
+    "order_up_to": "S_i(t) = sum_{u=t}^{t+L+R-1} p50_i(utilde) + SS_i,L(t)",
+    "order_qty": "IP_i(t) = on_hand + on_order; Q_i,t = max(0, ceil(S_i(t) - IP_i(t))) if IP_i(t) <= ROP_i(t) else 0",
+    "naive_baseline": "SS = 0; ROP = L * hist_mean; S = (L + R) * hist_mean; no Phase 2 forecasts or intervals used"
+  },
+  "leak_free_rule": "policy_decision(on_hand, on_order, forecast_slice, t, config) never receives y_true; y_true[t] is read only after the decision during demand realization",
+  "starting_stock_metadata": {
+    "n_items": 50,
+    "min_starting_stock": 1,
+    "mean_starting_stock": 44.72,
+    "max_starting_stock": 153,
+    "min_hist_mean_daily_sales": 0.03571428571428571,
+    "mean_hist_mean_daily_sales": 14.746428571428572,
+    "max_hist_mean_daily_sales": 50.82142857142857,
+    "source_file": "data/processed/m5_ca1_foods_top50_clean.csv",
+    "source_split": "val",
+    "source_days": [
+      "d_1886",
+      "d_1913"
+    ],
+    "reference_sell_price_day": "d_1913"
+  },
+  "phase2_inputs": {
+    "lightgbm_tweedie_n250": {
+      "path": "reports/tables/phase2_lightgbm_test_forecasts.csv",
+      "rows": 1400,
+      "model_name": "tweedie_n250"
+    },
+    "classical_best_per_item": {
+      "path": "reports/tables/phase2_classical_test_forecasts.csv",
+      "rows": 1400,
+      "model_name": "classical_best_per_item"
+    },
+    "naive_trailing_mean": {
+      "path": null,
+      "rows": 0,
+      "model_name": "naive_trailing_mean"
+    },
+    "split_summary": {
+      "splits": {
+        "train": {
+          "start_day": "d_1",
+          "end_day": "d_1885",
+          "start_date": "2011-01-29",
+          "end_date": "2016-03-27",
+          "days": 1885,
+          "rows": 94250
+        },
+        "val": {
+          "start_day": "d_1886",
+          "end_day": "d_1913",
+          "start_date": "2016-03-28",
+          "end_date": "2016-04-24",
+          "days": 28,
+          "rows": 1400
+        },
+        "test": {
+          "start_day": "d_1914",
+          "end_day": "d_1941",
+          "start_date": "2016-04-25",
+          "end_date": "2016-05-22",
+          "days": 28,
+          "rows": 1400
+        }
+      },
+      "row_count": 97050,
+      "item_count": 50,
+      "validation_match": true,
+      "validation_rows_checked": 1437,
+      "source_root": "D:\\I5\\TSA\\M5\\m5-forecasting-accuracy"
+    }
+  }
+}

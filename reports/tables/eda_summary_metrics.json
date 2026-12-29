@@ -1,0 +1,7 @@
+{
+  "aggregate_train_sales": 1622034.0,
+  "aggregate_train_mean_daily": 860.4954907161804,
+  "adf_raw_stationary_items": 46,
+  "price_sales_correlation": 0.024498727340072395,
+  "price_available_rate_train": 0.9481591511936339
+}

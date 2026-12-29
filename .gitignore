@@ -1,0 +1,30 @@
+# Python / venv
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+pytest-temp/
+.pytest-temp/
+.ipynb_checkpoints/
+
+# Secrets / env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+*secret*
+token*
+
+# Raw data (M5 raw dataset lives outside this project; never commit it)
+data/raw/
+*.zip
+*.parquet
+
+# Large generated / temp
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
