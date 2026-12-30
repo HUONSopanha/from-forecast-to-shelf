@@ -1,0 +1,2 @@
+policy,n_items,n_item_days,stockout_rate,fill_rate,ending_on_hand,ending_on_order,avg_daily_on_hand,total_demand,total_sold,total_lost_sales,total_orders_placed,total_order_qty,holding_cost,stockout_cost,order_cost,total_cost,benchmark
+v2_sarimax,50,1400,0.11928571428571429,0.9247427001350533,884.0,2203.0,21.501428571428573,21473.0,19857.0,1616.0,757,20708,1505.1,2424.0,3785.0,7714.1,v2_sarimax
